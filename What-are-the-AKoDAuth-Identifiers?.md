@@ -1,6 +1,3 @@
-# This page will give an in-depth explanation of the functions being AKoDAuth and the use of identifiers.
-Certainly! Let's break down the encryption and decryption process, as well as the roles of the `privatekey` and `publicserverkey` functions in this code.
-
 ## Encryption and Decryption
 The encryption and decryption processes in this code are based on the Advanced Encryption Standard (AES) algorithm, which is a widely used symmetric-key encryption algorithm. The AES algorithm is implemented using the `cryptography` library in Python.
 
