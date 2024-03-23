@@ -40,3 +40,30 @@ Encryption is a crucial aspect of securing sensitive data, such as licenses, aut
 Proper key management is also essential for maintaining the security of the encryption process. In this code, the `key` is kept secret and is only known to the parties involved in the encryption and decryption processes. The `publickey` is used for validating licenses and can be shared publicly, as it only serves the purpose of verifying the validity of the license.
 
 It's important to note that the security of the entire system depends on the strength of the encryption algorithm, the proper implementation of the encryption and decryption processes, and the secure management and distribution of the encryption keys. Any weaknesses or mishandling of the keys can compromise the security of the system.
+
+# Important Notices
+Absolutely, I'll add an explanation on the potential issues with regenerating the private key. Here's the updated section:
+
+**Changing & Regenerating Identifiers**
+
+```python
+identifier = b'3iDdjV4wARLuGZaPN9\_E-hqHT0O8Ibiju293QLmCsgo='
+```
+
+This hard-coded identifier is used as the encryption key for the `Fernet` class, which is responsible for decrypting the server's public key. It is **not recommended** to regenerate or change this identifier in your release code. If you have different identifiers in your release code compared to the registered accounts or other components of your system, it can lead to catastrophic consequences, such as:
+
+- Registered accounts and licenses becoming invalid, as they were encrypted with a different identifier.
+- Inability to retrieve and decrypt the server's public key, breaking the license validation process.
+- Potential security vulnerabilities if the identifier is not securely managed and distributed.
+
+Changing the identifier would essentially create a new encryption key, rendering any data encrypted with the previous identifier unusable. Therefore, it is crucial to keep this identifier consistent throughout your system and ensure that it is securely managed and distributed.
+
+**Similarly**, regenerating the private key (`key`) used for AES encryption and decryption can also cause catastrophic issues. The `key` is initially obtained by decrypting the `encrypted_key` using the `privatekey` function
+
+If you regenerate or change the `encrypted_key` value, it will result in a different `key` being used for encryption and decryption. This can lead to the following consequences:
+
+- Any data previously encrypted with the old `key` will become unreadable, as the new `key` will not be able to decrypt it correctly.
+- Licenses, authentication tokens, or any other sensitive data encrypted with the old `key` will become invalid, causing disruptions in your system.
+- Potential security breaches if the old `key` is compromised, as it may still be used in parts of your system or by other components that have not been updated.
+
+**It is essential to maintain the consistency** and secrecy of both the `identifier` and the `encrypted_key` throughout your system's lifecycle. Regenerating or changing these values should be done with extreme caution and careful planning, as it can render existing encrypted data unusable and potentially cause catastrophic failures in your system.
