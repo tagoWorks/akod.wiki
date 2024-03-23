@@ -42,12 +42,12 @@ Proper key management is also essential for maintaining the security of the encr
 It's important to note that the security of the entire system depends on the strength of the encryption algorithm, the proper implementation of the encryption and decryption processes, and the secure management and distribution of the encryption keys. Any weaknesses or mishandling of the keys can compromise the security of the system.
 
 # Important Notices
-Absolutely, I'll add an explanation on the potential issues with regenerating the private key. Here's the updated section:
 
 **Changing & Regenerating Identifiers**
 
 ```python
-identifier = b'3iDdjV4wARLuGZaPN9\_E-hqHT0O8Ibiju293QLmCsgo='
+# Please only change the identifier if you know what you are doing. Learn more at https://github.com/tagoWorks/akod/wiki/What-are-the-AKoDAuth-Identifiers%3F#important-notices
+identifier = b'3iDdjV4wARLuGZaPN9_E-hqHT0O8Ibiju293QLmCsgo='
 ```
 
 This hard-coded identifier is used as the encryption key for the `Fernet` class, which is responsible for decrypting the server's public key. It is **not recommended** to regenerate or change this identifier in your release code. If you have different identifiers in your release code compared to the registered accounts or other components of your system, it can lead to catastrophic consequences, such as:
