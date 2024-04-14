@@ -54,10 +54,10 @@ As the owner, you can remove users cooldowns, add keys, and REMOVE accounts that
    * netlifyURL: Your netlify link (https://repository.netlify.app)
 5. Open the `assets` directory and run the `StartWatching.bat` file in order to generate your `identifiers.txt` file and clone the repo
    * These keys are backed up in your Document folder as they should not ever be regenerated, if you publish your projects and use this key and later on change it you will not be able to validate any keys.
-   * Head to your Netlify link (https://repository.netlify.app) and check if AKoD is reading and writing properly! You should see text reading "Your auth server is up!"
+   * Head to your Netlify link (https://repository.netlify.app) in a couple of minutes and check if AKoD is reading and writing properly! You should see text reading "Your Auth Server Is Up!"
 
 6. Input your custom keys in the `validkeys.txt` file
-   * Remember to press ENTER after each key to be sure that the bot can write to the file without issues
+   * Remember to make a new line for each new activation key
 
 # Implement AKoD in your code
 For now AKoD can only be used for Python scripts. If you want to contribute and attempt to expand please feel free.
