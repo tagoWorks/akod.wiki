@@ -28,3 +28,11 @@ The identifier in the AKoD code is a static defined string that is used to ident
 **Function**: The static identifier is used as part of the encryption process to generate a unique encryption key. This key is used to encrypt and decrypt license data, ensuring that only authorized parties can access the data.
 
 **Changing the Identifier**: Changing the identifier can lead to key reading errors and make it impossible to validate licenses with AKoD. It is recommended to keep the identifier static unless you fully understand the implications.
+
+## Default Values
+If you've changed some of these values and found that AKoD is no longer working, no need to worry! Simply revert the encryption-byte values back to their original bytes.
+```py
+iv = b'JMWUGHTG78TH78G1'
+salt = b'352384758902754328957328905734895278954789'
+identifier = b'3iDdjV4wARLuGZaPN9_E-hqHT0O8Ibiju293QLmCsgo='
+```
