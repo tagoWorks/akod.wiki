@@ -1,3 +1,5 @@
+# Watch the [YouTube video](https://www.youtube.com/watch?v=Wtpl7a_08jE) for an even better step by step tutorial! 
+
 # Setup webserver
 1. Create a new private GitHub repo
    
