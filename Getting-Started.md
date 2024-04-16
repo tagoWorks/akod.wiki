@@ -60,6 +60,7 @@ As the owner, you can remove users cooldowns, add keys, and REMOVE accounts that
 
 6. Input your custom keys in the `validkeys.txt` file
    * Remember to make a new line for each new activation key
+7. Modify the blacklist.txt file to add any additional blocked usernames, like your username or other developers.
 
 # Implement AKoD in your code
 For now AKoD can only be used for Python scripts. If you want to contribute and attempt to expand please feel free.
