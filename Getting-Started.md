@@ -64,15 +64,16 @@ As the owner, you can remove users cooldowns, add keys, and REMOVE accounts that
 
 # Implement AKoD in your code
 For now AKoD can only be used for Python scripts. If you want to contribute and attempt to expand please feel free.
-1. Download the [Activating Keys Auth Package](https://github.com/t-a-g-o/akodauth)
+1. Create a new folder and name it "auth"
+2. Open the folder in terminal and download AKoDAuth
    ```sh
-   pip install AKoDAuth
+   curl https://raw.githubusercontent.com/t-a-g-o/akodauth/main/AKoDAuth/__init__.py -o __init__.py
    ```
-2. Import the package to your main code
+3. Import the functions to your main code
    ```py
-   import AKoDAuth as auth
+   import auth
    ```
-3. Define your private & public key (`assets/identifiers.txt`)
+4. Define your private & public key (`assets/identifiers.txt`)
    ```sh
    auth.privatekey('hehSUUXf3m33ns9Hwenj')
    auth.publicserverkey('jweikAAAA-jemef-efj-_eneiebeufu_38h')
