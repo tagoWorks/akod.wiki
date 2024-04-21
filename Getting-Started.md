@@ -62,35 +62,48 @@ As the owner, you can remove users cooldowns, add keys, and REMOVE accounts that
    * Remember to make a new line for each new activation key
 7. Modify the blacklist.txt file to add any additional blocked usernames, like your username or other developers.
 
-# Implement AKoD in your code
-For now AKoD can only be used for Python scripts. If you want to contribute and attempt to expand please feel free.
-1. Create a new folder and name it "auth"
-2. Open the folder in terminal and download AKoDAuth
-   ```sh
-   curl https://raw.githubusercontent.com/t-a-g-o/akodauth/main/AKoDAuth/__init__.py -o __init__.py
-   ```
-3. Import the functions to your main code
+# Setting up your own free API 🛜
+
+1. Go to [pythonanywhere.com](https://pythonanywhere.com/) and create a free account to host the auth api
+2. Create a new web app
+   * Select "Flask" web framework
+   * Select "Python 3.10"
+5. Rename the py file to something like "auth"
+6. Create the webapp
+7. Scroll down until you see "Source code", and click "Go to directory"
+8. Click on the 'auth.py' file you created
+9. Copy the contents of the the python file in the "flaskapi" folder, and paste it into the file for pythonanywhere
+10. Save the changes on the top right
+11. Reload your webapp
+
+# Implement AKoDAuth into your code 💻
+View the 'example.py' file to see how to set all the needed variables to your api and check for a valid login!
+
+1. Set and post your private and public key
    ```py
-   import auth
+   private_key = "private key from identifiers.txt"
+   publicserverkey = "public key from identifiers.txt"
+   requests.post('http://yourusername.pythonanywhere.com/privatekey', data={'privatekey': private_key})
+   requests.post('http://yourusername.pythonanywhere.com/publickey', data={'link': publicserverkey})
    ```
-4. Define your private & public key (`assets/identifiers.txt`)
-   ```sh
-   auth.privatekey('hehSUUXf3m33ns9Hwenj')
-   auth.publicserverkey('jweikAAAA-jemef-efj-_eneiebeufu_38h')
-   ```
-4. Code a way for the user to input their username and key
-   *username and password can be anything*
+2. Create a way to input activation key, username, and login
    ```py
-   auth.setActivationKey('ABCD-1234-ABCD-1234')
-   username = input("Enter your username: ")
-   password = input("Enter your password: ")
-   ```
-5. Check if the login exists and the key is valid
+   activationkey =input ("Enter activation key: ")
+   username = input("Enter username: ")
+   password = input("Enter password: ")
+3. Creata a post request to your API to check for the account credentials
    ```py
-   if auth.isValid(username, password) == False:
-      print("Invalid username or key")
-   else:
-      # Run your main code here
+   requests.post('http://yourusername.pythonanywhere.com/setactivationkey', data={'key': activationkey})
+   response = requests.post('http://yourusername.pythonanywhere.com/validate', data={'username': username, 'password': password})
    ```
-6. Obfuscate your code (optional)
+4. If the response is "VALID", start your code!
+   ```py
+   if response.text == "VALID":
+     print("Hello, World!")
+    ```
+5. Obfuscate your code (optional)
  In order to hide your private key and licensing website link, I recommend you obfuscate your code with a python obfuscator. [Hyperion](https://github.com/billythegoat356/Hyperion) is very advanced. Additionally, if you create an executable from your python code it will be difficult to decompile.
+
+If your still having issues join the [discord server](https://tago.works/discord)!
+
+
