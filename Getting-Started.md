@@ -62,7 +62,7 @@ As the owner, you can remove users cooldowns, add keys, and REMOVE accounts that
    * Remember to make a new line for each new activation key
 7. Modify the blacklist.txt file to add any additional blocked usernames, like your username or other developers.
 
-# Setting up your own free API 🛜
+# Setting up your own free API
 
 1. Go to [pythonanywhere.com](https://pythonanywhere.com/) and create a free account to host the auth api
 2. Create a new web app
@@ -76,7 +76,7 @@ As the owner, you can remove users cooldowns, add keys, and REMOVE accounts that
 10. Save the changes on the top right
 11. Reload your webapp
 
-# Implement AKoDAuth into your code 💻
+# Implement AKoDAuth into your code
 View the 'example.py' file to see how to set all the needed variables to your api and check for a valid login!
 
 1. Set and post your private and public key
