@@ -11,6 +11,6 @@ In contrast, AKoD's reliance on services like Netlify and Pythonanywhere comes w
 
 ### Just look at this comparison!
 
-<img align="center" src="https://cdn.discordapp.com/attachments/1092315227057561630/1232696927343218779/compare.png?ex=662a65f9&is=66291479&hm=fa242de9db7c37359636255836b2365910db9db1b78bab0539c4280db3e8dbc4&">
+<img align="center" src="https://cdn.discordapp.com/attachments/1092315227057561630/1232910500610703440/compare.png?ex=662b2ce1&is=6629db61&hm=8b3a8d872761bd22ae72b0daf79eab7225d3b01233824f9c2cd51d35a9b7e178&">
 
 Flare offers a solution for programmers seeking to license their code securely and customize it according to their preferences. With its direct server hosting, instant usability, and additional features, Flare stands out as the preferred choice for developers looking for a D.I.Y. licensing solution.
